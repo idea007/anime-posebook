@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="开放授权的二次元角色、人体姿势线稿、动作和表情参考。支持多视角浏览、收藏与下载。"
+    />
+    <meta name="theme-color" content="#faf9fd" />
+    <link rel="icon" href="./assets/mark.png" type="image/png" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="module" src="./src/app.js"></script>
+    <title>漫姿图鉴 · Anime Posebook</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#library">跳到图鉴</a>
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a class="brand" href="#pose" aria-label="漫姿图鉴首页">
+          <span class="brand-mark" aria-hidden="true"><span></span></span>
+          <span class="brand-type"><strong>漫姿图鉴</strong><span>ANIME POSEBOOK</span></span>
+        </a>
+        <nav class="primary-nav" aria-label="主导航">
+          <a class="nav-link" id="browse-link" href="#pose" aria-current="page">
+            <span data-icon="grid"></span><span>探索图鉴</span>
+          </a>
+          <a class="nav-link" id="favorites-link" href="#favorites">
+            <span data-icon="heart"></span><span>我的收藏</span
+            ><span id="favorite-count" class="nav-count" hidden></span>
+          </a>
+        </nav>
+        <button class="source-button" type="button" data-sources>
+          <span data-icon="license"></span><span>素材授权</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="shell">
+      <section class="hero" id="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="hero-label"><span class="spark" aria-hidden="true"></span> 开放授权绘画参考</p>
+          <h1 id="hero-title">
+            <span class="hero-prefix">二次元</span><span class="hero-topic">姿势与表情</span>图鉴
+          </h1>
+          <p class="hero-description">从全身动作到细微神情，找到你的下一张绘画参考。</p>
+          <a class="button button-primary hero-cta" href="#library"
+            ><span data-icon="grid"></span>浏览图鉴</a
+          >
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="hero-grid"></div>
+          <div class="hero-orbit"></div>
+          <div class="hero-halo"></div>
+          <span class="hero-spark hero-spark-large spark"></span>
+          <span class="hero-spark hero-spark-small spark"></span>
+          <span class="hero-spark hero-spark-bottom spark"></span>
+          <img src="./assets/hero.webp" alt="" fetchpriority="high" width="690" height="828" />
+        </div>
+      </section>
+
+      <section class="library" id="library" aria-labelledby="library-title" tabindex="-1">
+        <div class="library-header">
+          <h2 id="library-title">参考图鉴</h2>
+          <button class="button button-quiet random-button" id="random-button" type="button">
+            <span data-icon="shuffle"></span>随机灵感
+          </button>
+        </div>
+        <div class="catalog-controls">
+          <nav class="catalog-tabs" aria-label="图鉴分类" id="catalog-tabs">
+            <a href="#pose" id="pose-tab" aria-current="page"
+              ><span data-icon="pose"></span>姿势<span class="tab-count" id="pose-count"></span
+            ></a>
+            <a href="#expression" id="expression-tab"
+              ><span data-icon="smile"></span>表情<span class="tab-count" id="expression-count"></span
+            ></a>
+          </nav>
+          <label class="search-box">
+            <span data-icon="search"></span>
+            <span class="sr-only">搜索名称或标签</span>
+            <input
+              id="search-input"
+              type="search"
+              placeholder="搜索名称或标签…"
+              autocomplete="off"
+              maxlength="100"
+            />
+            <kbd id="search-shortcut" aria-hidden="true">/</kbd>
+          </label>
+        </div>
+        <div class="library-picker" id="library-picker" hidden>
+          <nav class="library-sources" id="library-sources" aria-label="素材库"></nav>
+          <label class="library-field">
+            <span id="library-select-label">素材库</span>
+            <select id="library-select"></select>
+          </label>
+        </div>
+        <div class="filter-bar">
+          <div class="filter-list" id="filter-list" role="group" aria-label="筛选类别"></div>
+          <p class="result-count" id="result-count" role="status" aria-live="polite"></p>
+        </div>
+        <div class="card-grid" id="card-grid"></div>
+        <div class="empty-state" id="empty-state" hidden>
+          <div class="empty-icon" id="empty-icon" aria-hidden="true"></div>
+          <h3 id="empty-title"></h3>
+          <p id="empty-description"></p>
+          <button class="button button-secondary" type="button" id="empty-action"></button>
+        </div>
+        <noscript><p>开启 JavaScript 后即可浏览图鉴。</p></noscript>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="shell footer-inner">
+        <span class="footer-brand"><span class="spark" aria-hidden="true"></span>漫姿图鉴</span>
+        <button type="button" data-sources><span data-icon="license"></span>素材授权</button>
+      </div>
+    </footer>
+
+    <dialog id="detail-dialog" class="detail-dialog" aria-labelledby="detail-title">
+      <div class="detail-layout">
+        <div class="detail-visual" id="detail-visual">
+          <figure class="detail-figure">
+            <img id="detail-image" alt="" width="690" height="870" />
+          </figure>
+          <div class="view-options" id="view-options" role="group" aria-label="参考图角度"></div>
+          <p class="detail-attribution">
+            <a id="detail-author" target="_blank" rel="noopener noreferrer" hidden></a>
+            <a class="detail-source" id="detail-source" target="_blank" rel="noopener noreferrer"></a>
+            <a class="detail-license" id="detail-license" target="_blank" rel="noopener noreferrer"></a>
+            <span class="detail-modification" id="detail-modification" hidden></span>
+          </p>
+        </div>
+        <div class="detail-content">
+          <div class="detail-topline">
+            <span class="detail-category" id="detail-category"></span>
+            <button
+              class="icon-button close-button"
+              id="detail-close"
+              type="button"
+              aria-label="关闭详情"
+              data-icon="close"
+              autofocus
+            ></button>
+          </div>
+          <h2 id="detail-title"></h2>
+          <p class="detail-tags" id="detail-tags"></p>
+          <div class="detail-note">
+            <h3>绘画观察</h3>
+            <p id="detail-note"></p>
+          </div>
+          <div class="prompt-box">
+            <div class="prompt-header">
+              <h3>提示词</h3>
+              <div class="language-options" id="language-options" role="group" aria-label="提示词语言">
+                <button type="button" data-language="zh" aria-pressed="true">中文</button>
+                <button type="button" data-language="en" aria-pressed="false">EN</button>
+              </div>
+            </div>
+            <p id="detail-prompt"></p>
+            <button class="button button-quiet copy-button" id="copy-prompt" type="button">
+              <span data-icon="copy"></span>复制提示词
+            </button>
+          </div>
+          <div class="detail-actions">
+            <a class="button button-primary" id="detail-download" download
+              ><span data-icon="download"></span><span id="detail-download-label">下载参考图</span></a
+            >
+            <a class="button button-secondary" id="detail-model-download" download hidden
+              ><span data-icon="download"></span>下载 Blender 模型</a
+            >
+            <button class="button button-secondary" id="detail-favorite" type="button"></button>
+          </div>
+          <nav class="detail-navigation" aria-label="切换参考图">
+            <button class="button button-quiet" id="previous-entry" type="button">
+              <span data-icon="left"></span>上一张
+            </button>
+            <span id="detail-position" aria-live="polite"></span>
+            <button class="button button-quiet" id="next-entry" type="button">
+              下一张<span data-icon="right"></span>
+            </button>
+          </nav>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog id="source-dialog" class="source-dialog" aria-labelledby="source-title">
+      <div class="source-content">
+        <div class="source-heading">
+          <h2 id="source-title">素材授权</h2>
+          <button
+            class="icon-button close-button"
+            id="source-close"
+            type="button"
+            aria-label="关闭素材授权"
+            data-icon="close"
+            autofocus
+          ></button>
+        </div>
+        <p>
+          <a
+            href="https://creativecommons.org/publicdomain/zero/1.0/deed.zh-hans"
+            target="_blank"
+            rel="noopener noreferrer"
+            >CC0 1.0</a
+          >
+          素材可免费使用、修改和再分发。使用
+          <a
+            href="https://creativecommons.org/licenses/by-sa/3.0/deed.zh-hans"
+            target="_blank"
+            rel="noopener noreferrer"
+            >CC BY-SA 3.0</a
+          >
+          素材时，请注明作者，链接原页和许可，并说明所做的修改。改编后的 CC BY-SA 素材沿用同一许可发布。
+        </p>
+        <ul class="source-list" id="source-list"></ul>
+      </div>
+    </dialog>
+    <div class="toast" id="toast" role="status" hidden></div>
+  </body>
+</html>

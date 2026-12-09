@@ -1,0 +1,138 @@
+{
+  "title": "Generic Anime Face",
+  "author": "Barely_Banquo",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "originalPage": "https://opengameart.org/content/generic-anime-face",
+  "originalFile": "https://opengameart.org/sites/default/files/animefaceshare.blend",
+  "originalSha256": "2de4b59d7e4feb4eac818a45a9fe0f65fea603a87de6f7f924a64940054d511d",
+  "originalBlenderVersion": "2.76",
+  "download": {
+    "filename": "anime-face.blend",
+    "blenderVersion": "5.0",
+    "changes": [
+      "Rebuilt the unavailable linked eye_mine.png with procedural amber iris shaders. The new shaders use the original iris UV maps.",
+      "Used the original eye bones’ symmetric rest rotations as the default gaze. Retained all five bones, their parenting, and the iris/cornea modifiers.",
+      "Rebuilt the surface materials and lit the head with a soft studio setup. The mouth-interior shader hides the original rear mouth geometry through the underside of the jaw in profile.",
+      "Retained the original vertex positions and all 14 expression shape keys. For the fully closed-eye stills, the iris and cornea objects are hidden during rendering."
+    ],
+    "verification": "Re-opened in Blender 5.0 with auto-execution disabled, matched vertex, shape-key and rig coordinates to the original, verified no external file dependencies, and rendered a changed expression.",
+    "sha256": "4ac4a20020029d6cced2affbac5f29dec4a85f9cb291788623341953e1f852cf"
+  },
+  "views": {
+    "正面": {
+      "yawDegrees": 0,
+      "elevationDegrees": 0
+    },
+    "斜侧": {
+      "yawDegrees": 36,
+      "elevationDegrees": 3
+    },
+    "侧面": {
+      "yawDegrees": 90,
+      "elevationDegrees": 0
+    }
+  },
+  "expressions": {
+    "anime-face-neutral": {
+      "title": "平静注视",
+      "shapeKeys": {
+        "mouthshut": 1,
+        "eyebrows_up/down": 0.26
+      }
+    },
+    "anime-face-gentle-smile": {
+      "title": "抿唇微笑",
+      "shapeKeys": {
+        "mouthshut": 0.86,
+        "mouth_smile": 0.49,
+        "eyebrows_up/down": 0.37
+      }
+    },
+    "anime-face-open-grin": {
+      "title": "露齿笑",
+      "shapeKeys": {
+        "mouth_opensmile": 0.85,
+        "eyebrows_up/down": 0.62,
+        "mouth_smile": 0.16
+      }
+    },
+    "anime-face-laughing": {
+      "title": "闭眼大笑",
+      "shapeKeys": {
+        "eyeclose": 1,
+        "mouth_opensmile": 0.95,
+        "eyebrows_up/down": 0.47
+      },
+      "renderWithoutEyes": true
+    },
+    "anime-face-surprised": {
+      "title": "睁眼圆口惊讶",
+      "shapeKeys": {
+        "mouth_o": 0.93,
+        "mouth_open": 0.29,
+        "eyebrows_up/down": 0.98
+      }
+    },
+    "anime-face-worried": {
+      "title": "眉心上抬·担忧",
+      "shapeKeys": {
+        "mouthshut": 0.9,
+        "mouth_smile": -0.33,
+        "eyebrow_inner_left up/down": 0.83,
+        "eyebrow_inner_righgt up/down": 0.8,
+        "eyebrows_up/down": 0.32
+      }
+    },
+    "anime-face-angry": {
+      "title": "压眉皱眉",
+      "shapeKeys": {
+        "mouthshut": 0.85,
+        "mouth_smile": -0.43,
+        "eyebrow_pinch": 0.88,
+        "eyebrows_up/down": -0.58,
+        "eyeclose": 0.16
+      }
+    },
+    "anime-face-skeptical": {
+      "title": "单侧挑眉",
+      "shapeKeys": {
+        "mouthshut": 0.95,
+        "mouth_smile": -0.12,
+        "eyebrow_inner_left up/down": 0.95,
+        "eyebrow_inner_righgt up/down": -0.63,
+        "eyebrows_up/down": 0.22,
+        "eyeclose": 0.12
+      }
+    },
+    "anime-face-puffed-cheeks": {
+      "title": "鼓起双颊",
+      "shapeKeys": {
+        "mouthshut": 0.83,
+        "mouth_o": 0.28,
+        "cheeks_baloon": 0.94,
+        "eyebrows_up/down": 0.42
+      }
+    },
+    "anime-face-tongue-out": {
+      "title": "吐舌俏皮",
+      "shapeKeys": {
+        "toungue_out": 0.97,
+        "mouth_open": 0.42,
+        "mouth_opensmile": 0.19,
+        "tongue_tip updown": 0.15,
+        "eyebrows_up/down": 0.45
+      }
+    },
+    "anime-face-eyes-closed": {
+      "title": "合眼放松",
+      "shapeKeys": {
+        "eyeclose": 1,
+        "mouthshut": 1,
+        "mouth_smile": 0.16,
+        "eyebrows_up/down": 0.22
+      },
+      "renderWithoutEyes": true
+    }
+  }
+}
