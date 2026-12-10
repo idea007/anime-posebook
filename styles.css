@@ -891,11 +891,11 @@ dialog::backdrop {
   backdrop-filter: blur(4px);
 }
 .detail-dialog {
-  width: min(940px, 100% - 40px);
+  width: min(1120px, 100% - 40px);
 }
 .detail-layout {
   display: grid;
-  grid-template-columns: 46% minmax(0, 1fr);
+  grid-template-columns: minmax(0, 3fr) minmax(280px, 2fr);
 }
 .detail-visual {
   min-width: 0;
@@ -910,7 +910,7 @@ dialog::backdrop {
 .detail-figure {
   position: relative;
   width: 100%;
-  height: min(55dvh, 488px);
+  height: min(66dvh, 620px);
   min-height: 250px;
 }
 .detail-figure img {

@@ -28,45 +28,10 @@ export const sources = {
     imageLabel: 'AI 生成',
     license: { label: '授权未标注' },
   },
-  shino: {
-    name: 'Sendagaya Shino',
-    author: 'pixiv · VRoid',
-    model: true,
-    url: 'https://vroid.pixiv.help/hc/en-us/articles/360013482714',
-  },
-  vita: {
-    name: 'Vita',
-    author: 'pixiv · VRoid',
-    model: true,
-    url: 'https://vroid.pixiv.help/hc/en-us/articles/360014900113',
-  },
-  fumiriya: {
-    name: 'Sakurada Fumiriya',
-    author: 'pixiv · VRoid',
-    model: true,
-    url: 'https://vroid.pixiv.help/hc/en-us/articles/360014788554',
-  },
-  vivi: {
-    name: 'Vivi',
-    author: 'pixiv · VRoid',
-    model: true,
-    url: 'https://vroid.pixiv.help/hc/en-us/articles/360014900273',
-  },
-  shibu: {
-    name: 'Sendagaya Shibu',
-    author: 'pixiv · VRoid',
-    model: true,
-    url: 'https://vroid.pixiv.help/hc/en-us/articles/360012381793',
-  },
   hana: {
     name: 'Hana School Girl',
     author: 'IAMST · itch.io',
     url: 'https://iamst.itch.io/hana-school-girl',
-  },
-  explorer: {
-    name: 'Jumping Explorer',
-    author: 'Kyo · OpenGameArt',
-    url: 'https://opengameart.org/content/jumping-explorer',
   },
   hachi: {
     name: 'Character Imageset',
@@ -114,160 +79,6 @@ export const categories = {
   surprise: '惊讶',
   calm: '平静',
 };
-
-const poses = [
-  ...shiseiPoses.map(({ id, title, category, tags, note, en }) => ({
-    id: id.replace(/^shisei-/, 'weiwei-'),
-    title: `微微 · ${title}`,
-    category,
-    source: 'weiwei',
-    tone: 'lavender',
-    tags: ['全身', ...tags],
-    note,
-    en: `Full-body anime illustration of Weiwei, with a silver-white bob, blue eyes, a loose white T-shirt, periwinkle-blue shorts, and bare feet. ${en}`,
-    modification: '姿势参考来自 Shisei 同名线稿。',
-  })),
-  {
-    id: 'relaxed-stand',
-    title: '自然站立',
-    category: 'standing',
-    source: 'shino',
-    tone: 'lavender',
-    tags: ['全身', '重心', '日常'],
-    note: '先找出承重腿，再画髋部和肩线的轻微反倾。手臂顺着身体两侧自然垂落。',
-    en: 'Full-body anime character in a relaxed standing pose, weight on one leg, arms hanging naturally, slight tilt at the hips and shoulders',
-  },
-  {
-    id: 'leap',
-    title: '跃起伸展',
-    category: 'action',
-    source: 'vita',
-    tone: 'peach',
-    tags: ['全身', '跳跃', '腾空'],
-    note: '以髋部为中心向外展开四肢。伸直的手臂和折起的后腿形成两组方向，让腾空感更明显。',
-    en: 'Full-body anime character leaping in midair, arms extended overhead in a V, one knee raised, opposite leg bent behind',
-  },
-  {
-    id: 'chair-sit',
-    title: '椅上坐姿',
-    category: 'sitting',
-    source: 'fumiriya',
-    tone: 'mint',
-    tags: ['全身', '屈膝', '日常'],
-    note: '让坐骨落在椅面上，躯干略向前倾。先画大腿的方向，再用膝盖和脚踝定位小腿。',
-    en: 'Full-body anime character seated upright on a stool, knees bent and apart, torso leaning slightly forward, hands near the thighs',
-  },
-  {
-    id: 'hands-on-hips',
-    title: '双手叉腰',
-    category: 'gesture',
-    source: 'vivi',
-    tone: 'pink',
-    tags: ['全身', '手臂', '自信'],
-    note: '从肩膀、手肘到腰部画出折线。两侧肘尖向外，前臂向内回收，手贴近腰线。',
-    en: 'Full-body anime character standing with both hands at the waist, elbows pointing outward, shoulders relaxed, confident posture',
-  },
-  {
-    id: 'look-back',
-    title: '侧身回眸',
-    category: 'standing',
-    source: 'fumiriya',
-    tone: 'sky',
-    tags: ['全身', '回头', '转身'],
-    note: '以脚尖确定身体朝向。胸口略向视线转动，再让头部进一步回转，保留脖颈的弧度。',
-    en: 'Full-body anime character standing sideways and looking back, hips turned away, shoulders and head rotated toward the viewer',
-  },
-  {
-    id: 'floor-sit',
-    title: '屈膝地坐',
-    category: 'sitting',
-    source: 'vita',
-    tone: 'lavender',
-    tags: ['全身', '单膝', '支撑'],
-    note: '一条腿贴近地面向前伸，另一侧膝盖抬起。用膝盖与手臂的重叠关系表达空间。',
-    en: 'Full-body anime character seated on the floor, one knee drawn up close to the body, the other leg extended out, supporting hand near the hip',
-  },
-  {
-    id: 'sprint',
-    title: '向前奔跑',
-    category: 'action',
-    source: 'fumiriya',
-    tone: 'peach',
-    tags: ['全身', '跑步', '步幅'],
-    note: '从头部到支撑侧髋部拉出前倾的动势线，让双臂的摆动方向与腿部相反。',
-    en: 'Full-body anime character running forward, torso angled into the movement, bent arms counter-swinging, rear heel lifted',
-  },
-  {
-    id: 'wave',
-    title: '抬手打招呼',
-    category: 'gesture',
-    source: 'shibu',
-    tone: 'mint',
-    tags: ['全身', '挥手', '日常'],
-    note: '抬起一侧手肘并让前臂立起，手腕放松。另一侧手臂下垂，方便读出挥手的剪影。',
-    en: 'Full-body anime character casually waving with one hand, raised forearm and open palm, opposite arm resting by the body',
-  },
-  {
-    id: 'wide-stance',
-    title: '宽步站姿',
-    category: 'standing',
-    source: 'vita',
-    tone: 'sky',
-    tags: ['全身', '交错步', '重心'],
-    note: '把重心压在两脚之间。前腿弯曲、后腿撑开，用脚尖朝向区分两条腿的受力。',
-    en: 'Full-body anime character in a wide staggered stance, front knee bent, rear foot braced, torso slightly forward',
-  },
-  {
-    id: 'think',
-    title: '托腮思考',
-    category: 'gesture',
-    source: 'fumiriya',
-    tone: 'lavender',
-    tags: ['全身', '托腮', '思考'],
-    note: '头部略低，一手靠近下颌，另一条手臂横过身前。注意手与脸之间的距离。',
-    en: 'Full-body anime character thinking, head slightly lowered, one hand near the chin, other arm crossing the torso',
-  },
-  {
-    id: 'one-knee',
-    title: '单膝跪地',
-    category: 'action',
-    source: 'fumiriya',
-    tone: 'pink',
-    tags: ['全身', '跪姿', '弓步'],
-    note: '前脚踩稳，后膝降低。对比前腿的直角与伸向后方的小腿，画出前后层次。',
-    en: 'Full-body anime character lowering onto one knee, front foot planted, front thigh almost horizontal, rear shin extended behind',
-  },
-  {
-    id: 'reach-up',
-    title: '单手向上够',
-    category: 'gesture',
-    source: 'vivi',
-    tone: 'peach',
-    tags: ['全身', '伸手', '抬头'],
-    note: '伸手时同侧肩膀自然升高，视线跟向手指。让另一侧手臂微微外展来平衡身体。',
-    en: 'Full-body anime character reaching overhead with one hand, gaze following the raised hand, opposite arm angled away for balance',
-  },
-  {
-    id: 'explorer-jump',
-    title: '跨步跳跃',
-    category: 'action',
-    source: 'explorer',
-    tone: 'mint',
-    tags: ['全身', '跳跃', 'Q版'],
-    note: '用前伸的脚尖和后摆的腿拉开步幅。上半身稍向前，外套下摆向后飞起。',
-    en: 'Chibi anime explorer jumping forward in a wide stride, front foot extended, back leg trailing, jacket fluttering behind',
-  },
-  {
-    id: 'crossed-ankles',
-    title: '交脚站立',
-    category: 'standing',
-    source: 'hachi',
-    tone: 'pink',
-    tags: ['全身', '交叉腿', '斜侧'],
-    note: '先画出支撑腿，再让另一条腿在脚踝处交叠。双臂往身后收，保留腰和髋的轮廓。',
-    en: 'Full-body anime character in three-quarter view, standing with crossed ankles and arms held behind the back',
-  },
-];
 
 const expressions = [
   {
@@ -422,27 +233,35 @@ const expressions = [
   },
 ];
 
-const cameraAngles = [
-  { id: 'main', label: '主视角' },
-  { id: 'three-quarter', label: '另一侧' },
-  { id: 'profile', label: '侧视角' },
-];
-
 const poseImageQueries = {
   'weiwei-low-side-brace-seat': '?v=3',
+  'weiwei-ground-seat-one-knee': '?v=2',
+  'weiwei-hands-in-lap-side-seat': '?v=2',
+  'weiwei-balanced-seat-legs-up': '?v=2',
+  'weiwei-twisted-seat-long-legs': '?v=2',
 };
 
 export const catalog = [
-  ...poses.map((entry) => ({
-    ...entry,
-    type: 'pose',
-    library: 'character',
-    thumbnail: `./assets/poses/${entry.id}-thumb.webp${poseImageQueries[entry.id] ?? ''}`,
-    images: (sources[entry.source].model ? cameraAngles : cameraAngles.slice(0, 1)).map((angle) => ({
-      label: angle.label,
-      path: `./assets/poses/${entry.id}-${angle.id}.webp${poseImageQueries[entry.id] ?? ''}`,
-    })),
-  })),
+  ...shiseiPoses.map(({ id: referenceId, title, category, tags, note, en }) => {
+    const id = referenceId.replace(/^shisei-/, 'weiwei-');
+    const imagePath = `./assets/poses/${id}`;
+    const query = poseImageQueries[id] ?? '';
+    return {
+      id,
+      title: `微微 · ${title}`,
+      type: 'pose',
+      library: 'character',
+      category,
+      source: 'weiwei',
+      tone: 'lavender',
+      tags: ['全身', ...tags],
+      note,
+      en: `Full-body anime illustration of Weiwei, with a silver-white bob, blue eyes, a loose white T-shirt, periwinkle-blue shorts, and bare feet. ${en}`,
+      modification: '姿势参考来自 Shisei 同名线稿。',
+      thumbnail: `${imagePath}-thumb.webp${query}`,
+      images: [{ label: '主视角', path: `${imagePath}-main.webp${query}` }],
+    };
+  }),
   ...shiseiPoses.map((entry) => ({
     ...entry,
     type: 'pose',
