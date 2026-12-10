@@ -1,6 +1,6 @@
 # 漫姿图鉴 · Anime Posebook
 
-面向绘画创作者的二次元参考图库，收录 85 个姿势和 46 个表情。可按素材库和类别筛选、中英文搜索、随机浏览，并在详情里切换视角、复制提示词或下载参考素材。收藏保存在当前浏览器。
+面向绘画创作者的二次元参考图库，收录 156 个姿势和 46 个表情。可按素材库和类别筛选、中英文搜索、随机浏览，并在详情里切换视角、复制提示词或下载参考素材。收藏保存在当前浏览器。
 
 ## 本地运行
 
@@ -20,10 +20,11 @@ python3 -m http.server 4173 --bind 127.0.0.1
 
 ## 素材来源
 
-角色素材、Shisei、Open Peeps 和 Generic Anime Face 使用 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/deed.zh-hans)。Julius 的表情线稿改编沿用 [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/deed.zh-hans)，在条目与 SVG 中保留作者、原作、许可和修改说明。
+图鉴中的公开授权素材使用 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/deed.zh-hans) 或 [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/deed.zh-hans)。Julius 的表情线稿改编沿用 CC BY-SA 3.0，在条目与 SVG 中保留作者、原作、许可和修改说明。
 
 | 素材 | 作者 | 本项目中的处理 |
 | --- | --- | --- |
+| 微微 | 用户提供角色参考 | 参考 Shisei 线稿生成 71 张全身姿势图，授权未标注 |
 | [Sendagaya Shino](https://vroid.pixiv.help/hc/en-us/articles/360013482714) | pixiv · VRoid | 摆姿势并渲染三个视角 |
 | [Vita](https://vroid.pixiv.help/hc/en-us/articles/360014900113) | pixiv · VRoid | 摆姿势并渲染三个视角 |
 | [Sakurada Fumiriya](https://vroid.pixiv.help/hc/en-us/articles/360014788554) | pixiv · VRoid | 摆姿势并渲染三个视角 |

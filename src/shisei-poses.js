@@ -37,11 +37,11 @@ export const shiseiPoses = [
     tags: ['侧倾', '伸腿', '手臂支撑'],
     note: '观察支撑手、髋部和脚跟三个接触点，再用肩部倾斜表现受力。',
     en: 'Low seated pose with the body leaning sideways onto an arm and both legs extending along the floor.',
-    thumbnail: './assets/shisei/low-side-brace-seat-thumb.webp',
+    thumbnail: './assets/shisei/low-side-brace-seat-thumb.webp?v=4',
     images: [
       {
         label: '正面',
-        path: './assets/shisei/low-side-brace-seat-front.webp',
+        path: './assets/shisei/low-side-brace-seat-front.webp?v=4',
       },
       {
         label: '侧面',

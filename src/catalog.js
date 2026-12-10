@@ -22,6 +22,12 @@ export const cc0License = {
 };
 
 export const sources = {
+  weiwei: {
+    name: '微微',
+    author: 'AI 生成 · 角色参考由用户提供',
+    imageLabel: 'AI 生成',
+    license: { label: '授权未标注' },
+  },
   shino: {
     name: 'Sendagaya Shino',
     author: 'pixiv · VRoid',
@@ -110,6 +116,17 @@ export const categories = {
 };
 
 const poses = [
+  ...shiseiPoses.map(({ id, title, category, tags, note, en }) => ({
+    id: id.replace(/^shisei-/, 'weiwei-'),
+    title: `微微 · ${title}`,
+    category,
+    source: 'weiwei',
+    tone: 'lavender',
+    tags: ['全身', ...tags],
+    note,
+    en: `Full-body anime illustration of Weiwei, with a silver-white bob, blue eyes, a loose white T-shirt, periwinkle-blue shorts, and bare feet. ${en}`,
+    modification: '姿势参考来自 Shisei 同名线稿。',
+  })),
   {
     id: 'relaxed-stand',
     title: '自然站立',
@@ -411,15 +428,19 @@ const cameraAngles = [
   { id: 'profile', label: '侧视角' },
 ];
 
+const poseImageQueries = {
+  'weiwei-low-side-brace-seat': '?v=3',
+};
+
 export const catalog = [
   ...poses.map((entry) => ({
     ...entry,
     type: 'pose',
     library: 'character',
-    thumbnail: `./assets/poses/${entry.id}-thumb.webp`,
+    thumbnail: `./assets/poses/${entry.id}-thumb.webp${poseImageQueries[entry.id] ?? ''}`,
     images: (sources[entry.source].model ? cameraAngles : cameraAngles.slice(0, 1)).map((angle) => ({
       label: angle.label,
-      path: `./assets/poses/${entry.id}-${angle.id}.webp`,
+      path: `./assets/poses/${entry.id}-${angle.id}.webp${poseImageQueries[entry.id] ?? ''}`,
     })),
   })),
   ...shiseiPoses.map((entry) => ({

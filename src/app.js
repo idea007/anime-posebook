@@ -203,7 +203,7 @@ function card(entry, index) {
       : entry.type === 'expression'
         ? '面部特写'
         : entry.library === 'character'
-          ? '手绘立绘'
+          ? (source.imageLabel ?? '手绘立绘')
           : '单张参考图';
   const libraryLabel =
     entry.library === 'character' || entry.library === 'illustration' || license.requiresCredit
@@ -350,8 +350,10 @@ function renderDetail(entry, scopeChanged) {
   const source = sources[entry.source];
   const license = source.license ?? cc0License;
   const author = source.author;
+  const sourceUrl = entry.sourceUrl ?? source.url;
   const sourceLink = get('detail-source');
-  sourceLink.href = entry.sourceUrl ?? source.url;
+  if (sourceUrl) sourceLink.href = sourceUrl;
+  else sourceLink.removeAttribute('href');
   sourceLink.innerHTML = icon('license');
   sourceLink.append(
     source.authorUrl
@@ -367,7 +369,8 @@ function renderDetail(entry, scopeChanged) {
     authorLink.textContent = `绘图 ${author}`;
   }
   const licenseLink = get('detail-license');
-  licenseLink.href = license.url;
+  if (license.url) licenseLink.href = license.url;
+  else licenseLink.removeAttribute('href');
   licenseLink.textContent = license.label;
   const editNote = get('detail-modification');
   editNote.hidden = !entry.modification;
@@ -404,7 +407,7 @@ function renderAngle() {
   frame.src = image.path;
   frame.alt = `${activeEntry.title} · ${image.label}`;
   const download = get('detail-download');
-  const extension = image.path.split('.').at(-1);
+  const extension = new URL(image.path, document.baseURI).pathname.split('.').at(-1);
   download.href = image.path;
   download.download = `${activeEntry.title}-${image.label}.${extension}`;
   get('detail-download-label').textContent = extension === 'svg' ? '下载 SVG 线稿' : '下载参考图';
@@ -471,7 +474,7 @@ librarySelect.addEventListener('change', () => {
 get('source-list').innerHTML = Object.values(sources)
   .map(
     (source) => `
-  <li><a href="${source.url}" target="_blank" rel="noopener noreferrer">
+  <li><a${source.url ? ` href="${source.url}" target="_blank" rel="noopener noreferrer"` : ''}>
     <span><strong>${source.name}</strong><small>${source.author}</small></span><span class="source-pill">${(source.license ?? cc0License).label}</span>
   </a></li>`,
   )
